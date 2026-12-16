@@ -28,6 +28,7 @@
   #brand .sub{font-size:11.5px;color:var(--muted);line-height:1.45}
 
   #hmi{position:absolute;left:16px;top:120px;width:min(48vw,308px);padding:10px 14px;z-index:5}
+  #hmi h3{margin:0 0 5px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
   #hmi .row{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:2px 0;border-bottom:1px dashed var(--stroke-soft)}
   #hmi .row:last-child{border-bottom:none}
   #hmi .k{color:var(--muted);white-space:nowrap} #hmi .v{font-family:var(--mono);text-align:right}
@@ -91,7 +92,7 @@
   #hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:4;font-size:11px;color:var(--faint);font-family:var(--mono);letter-spacing:.04em;pointer-events:none;text-align:center}
   @media (max-width:820px){ #hint,#legend{display:none} #brand{max-width:62vw} #stats{display:none} }
 
-  body.panels-hidden #brand,body.panels-hidden #hmi,body.panels-hidden #stats,body.panels-hidden #legend,body.panels-hidden #carousel,body.panels-hidden #info,body.panels-hidden #hint{display:none!important;}
+  body.panels-hidden #brand,body.panels-hidden #hmi,body.panels-hidden #stats,body.panels-hidden #legend,body.panels-hidden #carousel,body.panels-hidden #hint{display:none!important;}   /* the details card still opens on a click */
   #load{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg0);transition:opacity .5s}
   #load.hide{opacity:0;pointer-events:none}
   .ring{width:46px;height:46px;border-radius:50%;border:2.5px solid #1c2a34;border-top-color:var(--accent);animation:spin 1s linear infinite}
@@ -160,6 +161,7 @@
 </div>
 
 <div id="hmi" class="panel">
+  <h3>HMI · live readings</h3>
   <div class="row"><span class="k">Columns</span><span class="v" id="hSorb">—</span></div>
   <div class="row"><span class="k">P-101 · brine</span><span class="v" id="hP101">—</span></div>
   <div class="row"><span class="k">P-201 · water</span><span class="v" id="hP201">—</span></div>
@@ -194,11 +196,11 @@
   <span id="clock" title="Process clock">t 0.00 h</span>
   <span class="sep"></span>
   <button class="ibtn" id="btnXray" data-on="0" title="See-through: pipe walls, column shells and tank walls">Transparent</button>
-  <button class="ibtn" id="btnLabels" data-on="1" title="Toggle labels">🏷</button>
+  <button class="ibtn" id="btnLabels" data-on="1" title="Show / hide labels and live readouts">🏷</button>
   <button class="ibtn" id="btnRot" title="Auto-rotate">◴</button>
   <button class="ibtn" id="btnReset" title="Reset view">⌂</button>
   <button class="ibtn" id="btnPanels" title="Hide panels">Hide</button>
-  <button class="ibtn" id="btnHelp" data-on="0" title="Help: how to read this page (?)">Help</button>
+  <button class="ibtn" id="btnHelp" data-on="0" title="Help: how to read this page (? or H)">Help</button>
 </div>
 
 <div id="legend" class="panel">
@@ -239,12 +241,12 @@
       <button id="helpClose" title="Close (Esc)">×</button>
     </div>
     <div id="helpBody">
-      <p><b>What you see.</b> A lithium extraction pilot on one skid: pond brine → pump P-101 → filters 50 → 10 → 1 µm → UF → NMR-in analyser → valve battery → 8 columns C1–C8. Water and acid come from pumps P-201 and P-301. The columns run as a carousel: each takes its turn through sorption → wash → desorption → wash 2.</p>
-      <p><b>Pipe colour = medium:</b> <span class="cs" style="background:var(--brine)"></span>blue — brine, <span class="cs" style="background:var(--wash)"></span>light blue — wash 1, <span class="cs" style="background:var(--acid)"></span>orange — acid, <span class="cs" style="background:var(--wash2)"></span>teal — wash 2, <span class="cs" style="background:var(--eluate)"></span>yellow — eluate (product), <span class="cs" style="background:var(--sulfate)"></span>grey — sulfate. <span class="cs" style="background:#7d8790"></span>A grey column on the chart means Hold (stopped on breakthrough).</p>
-      <p><b>Bottom bar:</b> ▶/⏸ — run/pause the carousel · ×0.5/×1/×2 — speed (at ×1, one process hour = 20 s) · Transparent — see-through walls, flow visible inside pipes and columns · 🏷 — show/hide labels above the equipment · ◴ — auto-rotate · ⌂ — reset camera · Hide/Show — hide/bring back all panels · Help — this guide.</p>
-      <p><b>Viewing one step:</b> there are no separate mode buttons — all steps run at once in different columns. Click a row in the Flow streams legend (right) or a bar in the Carousel chart (bottom right): that step's pipes light up and the rest dims. Click again to clear.</p>
-      <p><b>Mouse:</b> drag — orbit · wheel — zoom · right-drag — pan · hover — unit name · click — details card.</p>
-      <p><b>Panels</b> can be dragged. HMI (top left) — live readings: pumps, NMR in and out, breakthrough set-point, valves. Process snapshot — headline figures.</p>
+      <p><b>What you see.</b> A lithium extraction pilot on one skid: pond brine → pump P-101 → filters 50 → 10 → 1 µm → UF → NMR-in analyser → valve battery → 8 columns C1–C8. Water and acid come from pumps P-201 and P-301. The columns run as a carousel: each takes its turn through sorption → water wash 1 → desorption → water wash 2.</p>
+      <p><b>Pipe colour = medium:</b> <span class="cs" style="background:var(--brine)"></span>blue — brine, <span class="cs" style="background:var(--wash)"></span>light blue — water wash 1, <span class="cs" style="background:var(--acid)"></span>orange — acid, <span class="cs" style="background:var(--wash2)"></span>green-cyan — water wash 2, <span class="cs" style="background:var(--eluate)"></span>yellow — eluate (product), <span class="cs" style="background:var(--sulfate)"></span>grey — sulfate. <span class="cs" style="background:#7d8790"></span>A grey bar on the Carousel chart means Hold (sorption stopped on breakthrough, valves shut).</p>
+      <p><b>Bottom bar:</b> ⠿ — drag the bar · ▶/⏸ — run/pause the carousel · ×0.5/×1/×2 — speed (at ×1, one process hour = 20 s) · Transparent — see-through walls, flow visible inside pipes and columns · 🏷 — show/hide the labels above the equipment, with the live NMR, EC and pH readouts · ◴ — auto-rotate · ⌂ — reset camera · Hide/Show — hide/bring back all panels (a click on equipment still opens its details card) · Help (or ?) — this guide · Tour (or T) — a step-by-step guided tour that points at each control.</p>
+      <p><b>Viewing one step:</b> there are no separate mode buttons — all steps run at once in different columns. Click a row in the Flow streams legend (top right; any row except Hold) or a bar in the Carousel chart (bottom right): that step's pipes light up and the rest dims. Acid, eluate and sulfate light up together — they are one step, desorption. Click again to clear.</p>
+      <p><b>Mouse:</b> drag — orbit · wheel — zoom · right-drag or Shift-drag — pan · hover — unit name · click — details card. <b>Touch:</b> one finger — orbit · two fingers — pinch to zoom, move to pan · tap — details card.</p>
+      <p><b>Panels</b> can be dragged. HMI (left, below the title) — live readings: columns on sorption, pumps, NMR-in and NMR-out, stop set-point, EC-101 and pH-101, open valves. Process snapshot (bottom left) — headline figures. Small screens have less room: a short window hides the snapshot, a phone also hides Flow streams — use the Carousel chart there.</p>
     </div>
   </div>
 </div>
@@ -261,7 +263,8 @@ const ARM={key:'south',name:'South Arm',site:'Gilbert Bay (South Arm)',ppm:25,
   cyclesDay:10.9,brineDay:860,liDay:97,enrich:240,pondColor:0x1f7a9e,
   sorbTxt:'1.1 h',pondNote:'South-arm brine sits at roughly 14 % TDS — the causeway keeps it far less concentrated than the north arm.'};
 /* ---------- SCHED — the carousel as a pure function of process time tH (hours). Column c (0-based) lags C1 by c·P/8.
-   Steps: sorption → [hold] → wash → desorb (5 equal fractions) → wash2. hold = rest of the sorption slot after a stop on
+   Steps: sorption → [hold] → wash → desorb (5 equal fractions) → wash2 (water, or NaCl pH 10 when ARM.finalWash is 'nacl').
+   hold = rest of the sorption slot after a stop on
    breakthrough: the outlet curve c/c0 = BT_SET·(τ/τbt)^BT_N reaches the set-point at τbt = sorption × capacity(col,k). ---------- */
 const STEPS=['sorption','wash','desorb','wash2'];
 const BT_SET=0.10,BT_N=3;                            // breakthrough set-point (fraction of feed Li), outlet-curve exponent
@@ -281,13 +284,21 @@ function outletPpm(col,tH){const s=stepAt(col,tH);if(s.step!=='sorption'&&s.step
   return ARM.ppm*BT_SET*Math.pow(Math.min(1,tau/tbt),BT_N);}
 function cycleRecovery(col,k){return 1-BT_SET*Math.pow(Math.min(1,1/capacity(col,k)),BT_N)/(BT_N+1);}   // 1 − mean outlet/feed over the slot
 /* ---------- END SCHED */
+/* wash 2 (after desorption) is fresh water by default (GSL arms). ARM.finalWash 'nacl' (Dead Sea) makes it NaCl at pH 10:
+   tank T-401 + pump P-401 on their own NaCl feed header, a 7th valve per column (naclIn) onto the service line, effluent to sulfate */
+const NACL=ARM.finalWash==='nacl';
+const CAP_TXT=ARM.capTxt||'10–11 mg/g',KG_CYCLE=ARM.kgCycle||9;     // Li capacity text, kg Li₂CO₃ per cycle (defaults = GSL arms)
+const W1=NACL?'water wash':'water wash 1';                         // the one water wash is just 'water wash' when wash 2 is NaCl
 /* peak number of columns in a step set at once, read off the schedule — pump duties in texts and HMI come from here */
 function peakCols(steps){let m=0;for(let t=0;t<ARM.P*8;t+=ARM.P/400){let n=0;for(let c=0;c<8;c++)if(steps.indexOf(stepAt(c,t).step)>=0)n++;m=Math.max(m,n);}return m;}
-const WASH_MAX=peakCols(['wash','wash2']),DES_MAX=peakCols(['desorb']),P201_MAX=WASH_MAX*ARM.washPerCol;
+const WATER_STEPS=NACL?['wash']:['wash','wash2'];                  // steps fed by P-201
+const WASH_MAX=peakCols(WATER_STEPS),DES_MAX=peakCols(['desorb']),P201_MAX=WASH_MAX*ARM.washPerCol;
+const NACL_MAX=NACL?peakCols(['wash2']):0,P401_MAX=NACL_MAX*ARM.washPerCol;
 const SORB_TXT=ARM.sorbing[0]===ARM.sorbing[1]?String(ARM.sorbing[0]):ARM.sorbing[0]+'–'+ARM.sorbing[1];
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const C={brine:0x2e86de,wash:0x5ad6e8,acid:0xff9f43,wash2:0x4fe0b0,eluate:0xffd23f,sulfate:0x9aa7b2,waste:0x6f8170,
+const C={brine:0x2e86de,wash:0x5ad6e8,acid:0xff9f43,wash2:0x4fe0b0,nacl:0x2ecc71,eluate:0xffd23f,sulfate:0x9aa7b2,waste:0x6f8170,
   accent:0x21d4c4,pvc:0x8d959b,pvcD:0x6f777d,dark:0x3b4651,frp:0xa39b52,colBody:0xc9d1d4};
+const W2C=NACL?C.nacl:C.wash2;                                       // colour of wash 2
 
 const app=document.getElementById('app');
 const scene=new T.Scene();scene.fog=new T.Fog(0x080d13,60,160);
@@ -649,7 +660,8 @@ function samplerUnit(info){const g=new T.Group();
    X runs along the skid: inlet end (−X) = brine prep train + P-201 / P-301; outlet end (+X) = sample selector, NMR-out, EC / pH, PLC.
    Feed headers (brine, water, acid) run high, collect headers (spent, eluate, sulfate) run low. Every column ties in with 6 actuated valves,
    all in the battery at the headers: brine → brine line; water / acid → one service line; outlet line → spent / eluate / sulfate.
-   The column itself sees three pipes only: brine line + service line on top (tee at the nozzle), outlet line below. ---------- */
+   The column itself sees three pipes only: brine line + service line on top (tee at the nozzle), outlet line below.
+   NACL adds a fourth feed header (NaCl, lowest of the feed stack) and a 7th valve per column onto the same service line. ---------- */
 const DY=0.45;                                   // skid deck top
 const SKX0=-13.2,SKX1=7.0,SKZ=3.2;               // skid frame footprint
 const COLX=[-1.5,-0.5,0.5,1.5];                  // tight column pitch along the skid
@@ -660,19 +672,25 @@ const TOPN=CB+3.27,BOTN=CB+0.24;                 // column top / bottom nozzle f
 const ZH=0.9,ZV=1.3,ZO=1.7,XC=3.6;                             // header stack |z| (all six headers of a bank stacked on one axis) / branch riser |z| / spent & sulfate outlet lanes |z| / x of the stacked collect cross-ties
 const HDR={brine:{y:3.9,z:ZH,x0:-2.4},water:{y:3.6,z:ZH,x0:-2.4},acid:{y:3.3,z:ZH,x0:-2.4},
   spent:{y:1.25,z:ZH,x1:XC},sulfate:{y:1.85,z:ZH,x1:XC},eluate:{y:1.55,z:ZH,x1:XC}};
+if(NACL)HDR.nacl={y:3.0,z:ZH,x0:-2.4};           // NaCl feed header under the acid one, clear of the 3.2 m portal beams
+const FEED_HDRS=NACL?['brine','water','acid','nacl']:['brine','water','acid'];
 const HX0=-1.95,HX1=1.95;                        // battery span of the header runs
 // the one source of the per-column layout: top = inlet role; line = the pipe it feeds (roles sharing a line join it after their valves);
 // dx = that line's x off the column axis (brine −, service +, outlet riser 0); vz = valve |z| on its branch (alternates to clear stacked valves)
 const ROLES={brineIn:{h:'brine',top:true,line:'brine',dx:-0.3,vz:1.1,name:'Brine-in'},
   waterIn:{h:'water',top:true,line:'service',dx:0.3,vz:1.0,name:'Water-in'},
   acidIn:{h:'acid',top:true,line:'service',dx:0.3,vz:1.19,name:'Acid-in'},
+  ...(NACL?{naclIn:{h:'nacl',top:true,line:'service',dx:0.3,vz:1.0,name:'NaCl-in'}}:{}),
   spentOut:{h:'spent',top:false,dx:0,vz:1.0,name:'Spent-out'},
   eluateOut:{h:'eluate',top:false,dx:0,vz:1.19,name:'Eluate-out'},
   sulfateOut:{h:'sulfate',top:false,dx:0,vz:1.0,name:'Sulfate-out'}};
 const ROLE_KEYS=Object.keys(ROLES);
-const ROLE_DUTY={brineIn:'brine header → brine line → column top (sorption, top → down)',waterIn:'water header → service line → column top (washes 1 & 2, top → down)',
-  acidIn:'acid header → service line → column top (0.8 M H₂SO₄, top → down)',spentOut:'outlet line → spent-brine header (raffinate + water wash 1)',
-  eluateOut:'outlet line → eluate header (desorption Fr-2 / Fr-3)',sulfateOut:'outlet line → sulfate header (Fr-1 / Fr-4 / Fr-5 + water wash 2)'};
+const ROLE_DUTY={brineIn:'brine header → brine line → column top (sorption, top → down)',waterIn:'water header → service line → column top ('+(NACL?'water wash':'washes 1 & 2')+', top → down)',
+  acidIn:'acid header → service line → column top (0.8 M H₂SO₄, top → down)',naclIn:'NaCl header → service line → column top (NaCl pH 10 wash after desorption, top → down)',
+  spentOut:'outlet line → spent-brine header (raffinate + '+W1+')',
+  eluateOut:'outlet line → eluate header (desorption Fr-2 / Fr-3)',sulfateOut:'outlet line → sulfate header (Fr-1 / Fr-4 / Fr-5 + '+(NACL?'NaCl wash':'water wash 2')+')'};
+// text fragments that follow the valve count and the wash-2 medium
+const NV=ROLE_KEYS.length,NVT=8*NV,NVW=NV===7?'seven':'six',SVC=NACL?'water, acid or NaCl':'water or acid';
 const cols=[],valves=[],fts=[];
 
 /* skid frame on feet */
@@ -682,7 +700,7 @@ const cols=[],valves=[],fts=[];
   [-SKZ,SKZ].forEach(z=>{const b=box(L,0.22,0.2,gal);b.position.set(cx,DY-0.11,z);g.add(b);});
   for(let i=0;i<=12;i++){const b=box(0.16,0.2,SKZ*2,gal);b.position.set(SKX0+L*i/12,DY-0.12,0);g.add(b);}
   for(let i=0;i<=6;i++){const x=SKX0+0.2+(L-0.4)*i/6;[-SKZ+0.12,SKZ-0.12].forEach(z=>{const f=box(0.3,DY-0.22,0.3,M.frp);f.position.set(x,(DY-0.22)/2,z);g.add(f);});}
-  selectable(g,{color:C.accent,title:'Skid Frame',code:'one skid · '+(SKX1-SKX0).toFixed(0)+' × '+(SKZ*2).toFixed(1)+' m',body:'Everything process-side sits on <b>one FRP skid</b> (glass-fibre pultruded profiles and grating — no steel near the acid), built like a factory <b>ultrafiltration unit</b>: brine pump P-101, the four-stage filtration train, water pump P-201, acid pump P-301, both banks of columns, the valve battery, both NMR lithium analysers, EC / pH and the PLC cabinet. The six tanks stand off the skid.<br>All pipework, fittings, flanges and valve bodies are <b>plastic — PVC-U / PP</b>: the brine, the 0.8 M H₂SO₄ and the acidic eluate are corrosive.'});
+  selectable(g,{color:C.accent,title:'Skid Frame',code:'one skid · '+(SKX1-SKX0).toFixed(0)+' × '+(SKZ*2).toFixed(1)+' m',body:'Everything process-side sits on <b>one FRP skid</b> (glass-fibre pultruded profiles and grating — no steel near the acid), built like a factory <b>ultrafiltration unit</b>: brine pump P-101, the four-stage filtration train, water pump P-201, acid pump P-301, '+(NACL?'NaCl pump P-401, ':'')+'both banks of columns, the valve battery, both NMR lithium analysers, EC / pH and the PLC cabinet. The '+(NACL?'seven':'six')+' tanks stand off the skid.<br>All pipework, fittings, flanges and valve bodies are <b>plastic — PVC-U / PP</b>: the brine, the 0.8 M H₂SO₄ and the acidic eluate are corrosive.'});
   scene.add(g);})();
 
 /* two bank stands (rails + posts) */
@@ -696,19 +714,19 @@ const cols=[],valves=[],fts=[];
 [-1,0,1,2].forEach(x=>{const g=new T.Group();
   [-1.05,1.05].forEach(z=>{const p=box(0.06,4.24-DY,0.06,M.frp);p.position.set(x,DY+(4.24-DY)/2,z);g.add(p);});
   [1.12,3.2,4.22].forEach(y=>{const b=box(0.06,0.06,2.16,M.frp);b.position.set(x,y,0);g.add(b);});
-  selectable(g,{color:C.accent,title:'Valve Battery Frame',code:'header supports',body:'FRP portal frames of the <b>central valve battery</b>. Feed headers (brine, water, acid) run high, collect headers (spent, eluate, sulfate) run low; <b>all 48 actuated valves</b> sit here, on short branches off the headers. The cable tray rides on top.'});
+  selectable(g,{color:C.accent,title:'Valve Battery Frame',code:'header supports',body:'FRP portal frames of the <b>central valve battery</b>. Feed headers (brine, water, acid'+(NACL?', NaCl':'')+') run high, collect headers (spent, eluate, sulfate) run low; <b>all '+NVT+' actuated valves</b> sit here, on short branches off the headers. The cable tray rides on top.'});
   scene.add(g);});
 
 /* columns + per-column instruments and valves */
 for(let i=0;i<8;i++){const n=i+1,k=i%4,s=i<4?-1:1,x=COLX[k],zc=s*ZC;
   const col=column('C'+n,{color:C.accent,title:'Sorption Column C'+n,code:'radial-flow vessel · ~20 L · bank '+(s<0?'A':'B'),
-    body:'<b>Radial-flow</b> ion-sieve column (press <b>Transparent</b> for the quarter-section). <b>One nozzle per end.</b><br>• <b>Sorption:</b> brine enters the top nozzle → distributor ring → <b>radial-inward</b> through the bed → out the bottom.<br>• <b>Washes and desorption</b> run the same way, <b>top → down</b>: water or acid comes down the service line into the same top nozzle; eluate and tails leave the bottom.<br><b>Three pipes per column:</b> brine line and service line on top (tee at the nozzle), one outlet line below. Its <b>six actuated valves</b> sit in the battery at the headers, not on the column: brine → brine line; water or acid → service line; outlet line → spent, eluate or sulfate header.<br><br><b>Bed:</b> 20 kg LMO (λ-MnO₂), 5 cm radial layer, <b>~20 L</b>. <b>10–11 mg/g Li</b> in <b>'+ARM.sorbTxt+'</b> on '+ARM.ppm+' ppm feed, recovery <b>&gt;85%</b>. Phase-shifted by '+(i)+'/8 of the cycle against C1.'});
+    body:'<b>Radial-flow</b> ion-sieve column (press <b>Transparent</b> for the quarter-section). <b>One nozzle per end.</b><br>• <b>Sorption:</b> brine enters the top nozzle → distributor ring → <b>radial-inward</b> through the bed → out the bottom.<br>• <b>Washes and desorption</b> run the same way, <b>top → down</b>: '+SVC+' comes down the service line into the same top nozzle; eluate and tails leave the bottom.<br><b>Three pipes per column:</b> brine line and service line on top (tee at the nozzle), one outlet line below. Its <b>'+NVW+' actuated valves</b> sit in the battery at the headers, not on the column: brine → brine line; '+SVC+' → service line; outlet line → spent, eluate or sulfate header.<br><br><b>Bed:</b> 20 kg LMO (λ-MnO₂), 5 cm radial layer, <b>~20 L</b>. <b>'+CAP_TXT+' Li</b> in <b>'+ARM.sorbTxt+'</b> on '+ARM.ppm+' ppm feed, recovery <b>&gt;85%</b>. Phase-shifted by '+(i)+'/8 of the cycle against C1.'});
   col.position.set(x,CB,zc);col.userData.n=n;col.userData.bank=s<0?'A':'B';scene.add(col);cols.push(col);
   const ft=instrument('F',{color:C.brine,title:'Flowmeter FT-'+n,code:'magnetic · column C'+n,body:'<b>Magnetic flowmeter</b> on column C'+n+'\'s outlet line, under the bank, with a local display and a <b>4–20 mA signal to the PLC</b>. Every step leaves through the outlet line, so it reads the column flow in every step (9 m³/h on sorption and washes).'},0.55);
   ft.rotation.y=Math.PI/2;ft.position.set(x,YB,s*1.5);scene.add(ft);fts.push(ft);
   const vs={};
   ROLE_KEYS.forEach(r=>{const R=ROLES[r];
-    const v=avalve({color:C.accent,title:'Valve '+R.name+' · C'+n,code:'actuated · PLC-controlled',body:'<b>Actuated ball valve</b>, PLC-controlled, in the valve battery on column C'+n+'\'s '+R.h+'-header branch.<br>Duty: <b>'+ROLE_DUTY[r]+'</b>.<br>Actuator colour = medium when open, grey when closed.'},0.32);
+    const v=avalve({color:C.accent,title:'Valve '+R.name+' · C'+n,code:'actuated · PLC-controlled',body:'<b>Actuated ball valve</b>, PLC-controlled, in the valve battery on column C'+n+'\'s '+(R.h==='nacl'?'NaCl':R.h)+'-header branch.<br>Duty: <b>'+ROLE_DUTY[r]+'</b>.<br>Actuator colour = medium when open, grey when closed.'},0.32);
     v.rotation.y=Math.PI/2;v.position.set(x+R.dx,HDR[R.h].y,s*R.vz);v.userData.col=i;v.userData.role=r;scene.add(v);vs[r]=v;});
   valves.push(vs);}
 
@@ -727,21 +745,26 @@ const pt101=instrument('P',{color:C.brine,title:'Pressure Transmitter PT-101',co
 pt101.position.set(-4.4,1.6,0);scene.add(pt101);
 const nmrIn=nmrUnit({color:C.brine,title:'NMR Lithium Analyser NMR-in',code:'feed Li · on-line',body:'<b>On-line NMR lithium analyser</b> on the brine line after UF. Reads the <b>feed Li</b> (~'+ARM.ppm+' ppm) continuously; the PLC uses it with NMR-out to track breakthrough and recovery.'});
 nmrIn.position.set(-3.6,DY,0.95);nmrIn.rotation.y=Math.PI;scene.add(nmrIn);
-const p201=pump({color:C.wash,title:'Water Pump P-201',code:'both water washes',body:'<b>Water pump</b> for both washes: wash 1 after sorption and wash 2 after desorption. Feeds the water header of the valve battery at '+ARM.washPerCol+' m³/h per washing column — 0 to '+WASH_MAX+' columns at once, <b>0–'+P201_MAX+' m³/h</b>.'},0.9);
+const p201=pump({color:C.wash,title:'Water Pump P-201',code:NACL?'water wash':'both water washes',body:(NACL?'<b>Water pump</b> for the water wash after sorption (the wash after desorption is NaCl, from P-401).':'<b>Water pump</b> for both washes: wash 1 after sorption and wash 2 after desorption.')+' Feeds the water header of the valve battery at '+ARM.washPerCol+' m³/h per washing column — '+(WASH_MAX===1?'one column at a time':'0 to '+WASH_MAX+' columns at once')+', <b>0–'+P201_MAX+' m³/h</b>.'},0.9);
 p201.rotation.y=Math.PI;p201.position.set(-11.14,DY,-2.2);scene.add(p201);
 const p301=pump({color:C.acid,title:'Acid Pump P-301',code:'desorption · 0.8 M H₂SO₄',body:'<b>Acid pump</b>. Feeds 0.8 M H₂SO₄ into the acid header; the battery sends it down the service line into the <b>top</b> of every column that is desorbing at the time (top → down, like sorption) — up to <b>'+DES_MAX+' columns</b> at once.'},0.9);
 p301.position.set(-11.86,DY,2.2);scene.add(p301);
+/* NaCl wash (NACL only): T-401 off the +Z edge just ahead of bank B (clear of the acid tank and P-301 in the home view), P-401 on the skid
+   in front of it; the NaCl lane runs 0.3 m under the last stretch of the acid lane onto the bank-B stack axis */
+const NAX=-3.6;                                  // x of the NaCl tank, the P-401 volute and the NaCl riser
+const p401=NACL?pump({color:C.nacl,title:'NaCl Pump P-401',code:'NaCl wash pH 10 · after desorption',body:'<b>NaCl wash pump</b>. Draws the pH-10 NaCl solution from tank T-401 into the NaCl header; the battery sends it down the service line into the <b>top</b> of every column on the NaCl wash (top → down) at '+ARM.washPerCol+' m³/h — '+(NACL_MAX===1?'one column at a time':'0 to '+NACL_MAX+' columns at once')+', <b>0–'+P401_MAX+' m³/h</b>. The wash runs until the outlet pH is back to ≈ 7.'},0.9):null;
+if(p401){p401.position.set(NAX-0.36,DY,2.2);scene.add(p401);}
 
 /* ---- outlet end: sample selector → NMR-out, EC / pH on the collect lines, PLC ---- */
 const selector=samplerUnit({color:C.brine,title:'Sample Selector',code:'8 sample lines → NMR-out',body:'<b>Sample selector</b>: a thin sample line taps every column\'s <b>outlet line in the battery</b>, next to its outlet valves, and runs under the collect headers to its own solenoid valve. The PLC opens one at a time and steps through the columns on sorption, so NMR-out reads each column\'s outlet Li in turn.'});
 selector.position.set(2.35,DY,0);scene.add(selector);
 const nmrOut=nmrUnit({color:C.brine,title:'NMR Lithium Analyser NMR-out',code:'column outlet Li · via selector',body:'<b>On-line NMR lithium analyser</b> on the sample selector. Shows the <b>outlet Li of the column being sampled</b>; the PLC stops a column\'s sorption on breakthrough.'});
 nmrOut.rotation.y=Math.PI/2;nmrOut.position.set(3.05,DY,0);scene.add(nmrOut);
-const ecMeter=analyzer({color:C.wash,title:'EC-meter EC-101',code:'conductivity · spent header',body:'<b>Conductivity (EC) meter</b> on the spent-brine collect line. Ends <b>water wash 1</b>: washing continues until the conductivity drops to set-point.'},0.85);
+const ecMeter=analyzer({color:C.wash,title:'EC-meter EC-101',code:'conductivity · spent header',body:'<b>Conductivity (EC) meter</b> on the spent-brine collect line. Ends <b>'+W1+'</b>: washing continues until the conductivity drops to set-point.'},0.85);
 ecMeter.rotation.y=Math.PI/2;ecMeter.position.set(6.4,HDR.spent.y,-ZO);scene.add(ecMeter);
-const phMeter=analyzer({color:C.wash2,title:'pH-meter pH-101',code:'pH · sulfate header',body:'<b>pH meter</b> on the sulfate collect line. Ends <b>water wash 2</b>: fresh water runs until the outlet pH is back above 6.'},0.85);
+const phMeter=analyzer({color:W2C,title:'pH-meter pH-101',code:'pH · sulfate header',body:NACL?'<b>pH meter</b> on the sulfate collect line. Ends the <b>NaCl wash (pH 10)</b>: it runs until the outlet pH is back to ≈ 7 — the bed is re-equilibrated, so the bromide-rich brine of the next sorption never meets an acidic bed, where Mn(IV) would oxidise Br⁻ → Br₂.':'<b>pH meter</b> on the sulfate collect line. Ends <b>water wash 2</b>: fresh water runs until the outlet pH is back above 6.'},0.85);
 phMeter.rotation.y=Math.PI/2;phMeter.position.set(6.4,HDR.sulfate.y,ZO);scene.add(phMeter);
-const plcUnit=plc({color:C.accent,title:'PLC Control Cabinet',code:'autonomous · skid-mounted',body:'The skid runs <b>autonomously</b> under a <b>PLC</b>: it phases the eight columns, drives the <b>48 actuated valves</b> of the battery (6 per column) (cable tray along the battery), runs P-101 / P-201 / P-301, and reads FT-1…FT-8, PT-101, NMR-in, NMR-out, EC and pH.<br>Sorption <b>'+ARM.sorbTxt+'</b> per column, ended early on breakthrough; regeneration (wash 1, five-fraction desorption, wash 2) a further <b>'+(ARM.P-ARM.dur.sorption).toFixed(2)+' h</b>. Cycle <b>'+ARM.P.toFixed(2)+' h</b>, neighbours shifted by P/8 → <b>~'+ARM.cyclesDay+' cycles/day</b>, ~9 kg Li₂CO₃ per cycle (~'+ARM.liDay+' kg/day) on ~'+ARM.brineDay+' m³/day of brine.'});
+const plcUnit=plc({color:C.accent,title:'PLC Control Cabinet',code:'autonomous · skid-mounted',body:'The skid runs <b>autonomously</b> under a <b>PLC</b>: it phases the eight columns, drives the <b>'+NVT+' actuated valves</b> of the battery ('+NV+' per column) (cable tray along the battery), runs P-101 / P-201 / P-301'+(NACL?' / P-401':'')+', and reads FT-1…FT-8, PT-101, NMR-in, NMR-out, EC and pH.<br>Sorption <b>'+ARM.sorbTxt+'</b> per column, ended early on breakthrough; regeneration ('+(NACL?'water wash':'wash 1')+', five-fraction desorption, '+(NACL?'NaCl wash':'wash 2')+') a further <b>'+(ARM.P-ARM.dur.sorption).toFixed(2)+' h</b>. Cycle <b>'+ARM.P.toFixed(2)+' h</b>, neighbours shifted by P/8 → <b>~'+ARM.cyclesDay+' cycles/day</b>, ~'+KG_CYCLE+' kg Li₂CO₃ per cycle (~'+ARM.liDay+' kg/day) on ~'+ARM.brineDay+' m³/day of brine.'});
 plcUnit.rotation.y=-Math.PI/2;plcUnit.position.set(4.8,DY,2.6);scene.add(plcUnit);
 
 /* cable tray: PLC → along the battery, with a branch between every column pair to the valve actuators */
@@ -755,30 +778,32 @@ plcUnit.rotation.y=-Math.PI/2;plcUnit.position.set(4.8,DY,2.6);scene.add(plcUnit
   scene.add(g);})();
 
 /* ---- tanks off the skid: pond, water, acid at the inlet end; spent, eluate, sulfate at the outlet end ---- */
-const pondG=pond(9,6,1.8,['Accumulation Pond',ARM.site+' · Li '+ARM.ppm+' ppm'],{color:C.brine,title:'Accumulation Pond',code:ARM.site+' · feed',body:'Open <b>accumulation pond</b> of Great Salt Lake '+ARM.name.toLowerCase()+' brine (<b>Li ≈ '+ARM.ppm+' ppm</b>). '+ARM.pondNote+' One suction line feeds P-101 on the skid, ~'+ARM.brineDay+' m³/day.'});
+const pondG=pond(9,6,1.8,['Accumulation Pond',ARM.site+' · Li '+ARM.ppm+' ppm'],{color:C.brine,title:'Accumulation Pond',code:ARM.site+' · feed',body:'Open <b>accumulation pond</b> of '+(ARM.pondSrc||'Great Salt Lake '+ARM.name.toLowerCase()+' brine')+' (<b>Li ≈ '+ARM.ppm+' ppm</b>). '+ARM.pondNote+' One suction line feeds P-101 on the skid, ~'+ARM.brineDay+' m³/day.'});
 pondG.position.set(-18.5,1.0,-2.0);scene.add(pondG);
-const freshT=tank(1.3,2.6,0x4fb3e6,['Fresh Water','Both water washes'],{color:C.wash,title:'Fresh Water Tank',code:'water wash · 2 duties',body:'<b>Fresh-water tank</b> feeding P-201 for <b>both</b> water washes: wash 1 after sorption (EC-controlled) and wash 2 after desorption (pH-controlled).'},{nozAngle:Math.PI/2,lc:C.wash,shell:0x5f93bd});
+const freshT=tank(1.3,2.6,0x4fb3e6,['Fresh Water',NACL?'Water wash':'Both water washes'],{color:C.wash,title:'Fresh Water Tank',code:NACL?'water wash · after sorption':'water wash · 2 duties',body:NACL?'<b>Fresh-water tank</b> feeding P-201 for the <b>water wash</b> after sorption (EC-controlled): it displaces the interstitial brine before the acid. The wash after desorption is NaCl at pH 10, from T-401.':'<b>Fresh-water tank</b> feeding P-201 for <b>both</b> water washes: wash 1 after sorption (EC-controlled) and wash 2 after desorption (pH-controlled).'},{nozAngle:Math.PI/2,lc:C.wash,shell:0x5f93bd});
 freshT.position.set(-11.5,0,-5.4);scene.add(freshT);
 const acidT=tank(1.5,3.2,0xff9f43,['H₂SO₄ Tank · 0.8 M','Desorption acid'],{color:C.acid,title:'H₂SO₄ Storage',code:'0.8 M · 1–3 m³',body:'<b>Sulfuric acid 0.8 M</b> — <b>corrosive</b> (GHS05). Desorption regenerant, fed by P-301 through the service line into the top of each desorbing column.<br><br><b>No HCl:</b> Mn(IV) oxidises Cl⁻→Cl₂.'},{nozAngle:-Math.PI/2,lc:C.acid,shell:0xc98a4e,ghs:1.13});   // ghs: CylinderGeometry θ (from +Z toward +X) of the bearing from this tank (−11.5, 5.6) to the HOME camera (r 46, θ 0.9, φ 1.0 about (−3, 1.8, 0)) = atan2(38.8, 18.5) ≈ 1.13
 acidT.position.set(-11.5,0,5.6);scene.add(acidT);
-const spentT=tank(1.8,3.4,0x3c6b4e,['Spent Brine','Raffinate + wash 1 + UF reject'],{color:C.waste,title:'Spent Brine Accumulator',code:'discharge · large tank',body:'<b>Spent-brine accumulator</b>. Receives the '+ARM.site+' raffinate and <b>water wash 1</b> from the spent header, plus the <b>UF concentrate and backwash</b>.'},{nozAngle:Math.PI,lc:C.waste,shell:0x5e7d64});
+const naclT=NACL?tank(1.1,2.6,0x2ecc71,['NaCl Tank · pH 10','T-401 · wash after desorption'],{color:C.nacl,title:'NaCl Wash Tank T-401',code:'NaCl · pH 10 · 1–3 m³',body:'<b>NaCl solution at pH 10</b> for the wash after desorption. P-401 sends it through the NaCl header and each column\'s service line into the top of the column; the effluent goes to the <b>sulfate</b> header. The wash runs until the outlet pH (pH-101) is back to ≈ 7, which re-equilibrates the bed and keeps the bromide of the next brine from being oxidised (Br⁻ → Br₂).'},{nozAngle:-Math.PI/2,lc:C.nacl,shell:0x4f9a72}):null;
+if(naclT){naclT.position.set(NAX,0,5.2);scene.add(naclT);}
+const spentT=tank(1.8,3.4,0x3c6b4e,['Spent Brine',NACL?'Raffinate + water wash + UF reject':'Raffinate + wash 1 + UF reject'],{color:C.waste,title:'Spent Brine Accumulator',code:'discharge · large tank',body:'<b>Spent-brine accumulator</b>. Receives the '+ARM.site+' raffinate and <b>'+W1+'</b> from the spent header, plus the <b>UF concentrate and backwash</b>.'},{nozAngle:Math.PI,lc:C.waste,shell:0x5e7d64});
 spentT.position.set(11.5,0,-4.5);scene.add(spentT);
 const eluateT=tank(1.5,3.0,0xffd23f,['Eluate Tank','Product · Li ~6000 ppm'],{color:C.eluate,title:'Eluate Accumulator',code:'product · 1–3 m³',body:'Collects <b>product fractions</b> Fr-2 & Fr-3 (Li-rich) from the eluate header. Eluate <b>Li ≈ 6000 ppm</b> — a <b>~'+ARM.enrich+'×</b> enrichment over the '+ARM.ppm+' ppm feed.'},{nozAngle:Math.PI,lc:C.eluate,shell:0xc9b14a});
 eluateT.position.set(12.0,0,0);scene.add(eluateT);
-const sulfateT=tank(1.5,3.0,0x9aa7b2,['Sulfate Tank','Fr-1/4/5 + wash 2'],{color:C.sulfate,title:'Sulfate Accumulator',code:'tails · 1–3 m³',body:'Collects <b>non-product fractions</b> Fr-1, Fr-4, Fr-5 and the acidic <b>water wash 2</b> from the sulfate header.'},{nozAngle:Math.PI,lc:C.sulfate,shell:0x8a8fb0});
+const sulfateT=tank(1.5,3.0,0x9aa7b2,['Sulfate Tank',NACL?'Fr-1/4/5 + NaCl wash':'Fr-1/4/5 + wash 2'],{color:C.sulfate,title:'Sulfate Accumulator',code:'tails · 1–3 m³',body:'Collects <b>non-product fractions</b> Fr-1, Fr-4, Fr-5 and '+(NACL?'the <b>NaCl wash</b> effluent':'the acidic <b>water wash 2</b>')+' from the sulfate header.'},{nozAngle:Math.PI,lc:C.sulfate,shell:0x8a8fb0});
 sulfateT.position.set(11.5,0,4.5);scene.add(sulfateT);
 const operator=human({color:C.accent,title:'Operator',code:'scale reference',body:'Shown for <b>scale</b> — about three-quarters of a column tall.'});
 operator.position.set(0.5,0,4.0);operator.rotation.y=Math.PI;operator.scale.setScalar(1.5);scene.add(operator);
 
 /* labels */
 const colLabels=cols.map(c=>addLabel(colLabel('C'+c.userData.n),c.position.x,YS+0.4,c.position.z));
-[pondG,freshT,acidT,eluateT,sulfateT,spentT,plcUnit].forEach(o=>{const L=o.userData.lbl;if(!L)return;
+[pondG,freshT,acidT,naclT,eluateT,sulfateT,spentT,plcUnit].filter(Boolean).forEach(o=>{const L=o.userData.lbl;if(!L)return;
   addLabel(label(L[0],{scale:1.05,fs:42,subfs:25,border:hx(L[2])}),o.position.x,o.position.y+L[1],o.position.z);});
 [[p101,'P-101','brine pump',1.3],[strainer,'50 µm','mesh strainer',2.0],[cart10,'10 µm','cartridge',2.45],[cart1,'1 µm','cartridge',2.45],[ufU,'UF','ultrafiltration',2.4],
- [nmrIn,'NMR-in','feed Li',2.55],[p201,'P-201','water pump',1.3],[p301,'P-301','acid pump',1.3],[selector,'Sample selector','8 columns',1.25],[nmrOut,'NMR-out','column outlet Li',2.55]].forEach(a=>{
+ [nmrIn,'NMR-in','feed Li',2.55],[p201,'P-201','water pump',1.3],[p301,'P-301','acid pump',1.3],[selector,'Sample selector','8 columns',1.25],[nmrOut,'NMR-out','column outlet Li',2.55]].concat(NACL?[[p401,'P-401','NaCl pump',1.3]]:[]).forEach(a=>{
   addLabel(label([a[1],a[2]],{scale:0.62,fs:38,subfs:24,border:hx(C.brine)}),a[0].position.x,a[0].position.y+a[3],a[0].position.z);});
 addLabel(label(['PT-101','after UF'],{scale:0.55,fs:38,subfs:24}),-4.4,2.05,0);
-const sorpAnno=addLabel(label(['SORPTION CAROUSEL · '+SORB_TXT+' of 8 columns · '+ARM.brinePerCol+' m³/h each',ARM.sorbTxt+' · 10–11 mg/g Li · stop on breakthrough · recovery >85%'],{scale:1.0,fs:36,subfs:24,color:'#bcd7f0',border:hx(C.brine)}),-1.5,6.2,0);
+const sorpAnno=addLabel(label(['SORPTION CAROUSEL · '+SORB_TXT+' of 8 columns · '+ARM.brinePerCol+' m³/h each',ARM.sorbTxt+' · '+CAP_TXT+' Li · stop on breakthrough · recovery >85%'],{scale:1.0,fs:36,subfs:24,color:'#bcd7f0',border:hx(C.brine)}),-1.5,6.2,0);
 const nmrInDisp=addLabel(valueSprite(),nmrIn.position.x,DY+3.35,nmrIn.position.z);nmrInDisp.visible=true;nmrInDisp.setVal('NMR-in · Li ppm',ARM.ppm.toFixed(1),'#7fc0ff');nmrIn.userData.disp=nmrInDisp;
 const nmrOutDisp=addLabel(valueSprite(),nmrOut.position.x,DY+3.35,nmrOut.position.z);nmrOutDisp.visible=true;nmrOutDisp.setVal('NMR-out · C1 ppm','—','#7fc0ff');nmrOut.userData.disp=nmrOutDisp;
 const ecDisp=addLabel(valueSprite(),ecMeter.position.x,2.05,ecMeter.position.z);ecMeter.userData.disp=ecDisp;
@@ -787,7 +812,7 @@ const phDisp=addLabel(valueSprite(),phMeter.position.x,2.65,phMeter.position.z);
 /* ---------- PIPING — every pipe carries its role: {kind,col,role} on a column, {kind,header} on shared lines.
    kind: branch (col,role) · service (col) · spool (col,end:'top'|'bot') · sample (col) · header / supply / outlet / prep / reject / tap / sampleOut (header).
    Points always run in the normal flow direction. ---------- */
-const HY={brine:HDR.brine.y,water:HDR.water.y,acid:HDR.acid.y,spent:HDR.spent.y,eluate:HDR.eluate.y,sulfate:HDR.sulfate.y};
+const HY={};Object.keys(HDR).forEach(h=>{HY[h]=HDR[h].y;});
 // pond → P-101 → filters → UF → PT-101 → NMR-in → riser → brine cross-tie (fed at its midpoint)
 makePipe({kind:'prep',header:'brine'},[[-13.5,0.65,0],[-12.9,0.65,0],[-12.9,0.918,0],[-12.414,0.918,0]],{r:0.08});
 makePipe({kind:'prep',header:'brine'},[[-12.0,1.395,0],[-12.0,1.6,0],[-6.87,1.6,0]],{r:0.075});
@@ -800,11 +825,15 @@ makePipe({kind:'supply',header:'water'},[[-11.5,1.25,-3.6],[-11.5,1.25,-3.1],[-1
 makePipe({kind:'supply',header:'water'},[[-11.5,1.395,-2.2],[-11.5,HY.water,-2.2],[-3.0,HY.water,-2.2],[-3.0,HY.water,-ZH],[-2.4,HY.water,-ZH]],{r:0.075});
 makePipe({kind:'supply',header:'acid'},[[-11.5,1.25,3.6],[-11.5,1.25,3.1],[-11.5,0.918,3.1],[-11.5,0.918,2.614]],{r:0.07});
 makePipe({kind:'supply',header:'acid'},[[-11.5,1.395,2.2],[-11.5,HY.acid,2.2],[-3.0,HY.acid,2.2],[-3.0,HY.acid,ZH],[-2.4,HY.acid,ZH]],{r:0.075});
+// NaCl: T-401 → P-401 → riser → the acid lane's plan path, 0.3 m under it → onto the bank-B stack axis
+if(NACL){makePipe({kind:'supply',header:'nacl'},[[NAX,1.25,3.6],[NAX,1.25,3.1],[NAX,0.918,3.1],[NAX,0.918,2.614]],{r:0.07});
+  makePipe({kind:'supply',header:'nacl'},[[NAX,1.395,2.2],[NAX,HY.nacl,2.2],[-3.0,HY.nacl,2.2],[-3.0,HY.nacl,ZH],[-2.4,HY.nacl,ZH]],{r:0.075});}
 // feed cross-ties (all at x −2.4, stacked) + feed headers on both bank axes
 makePipe({kind:'header',header:'brine'},[[-2.4,HY.brine,-ZH],[-2.4,HY.brine,ZH]],{r:0.08});
 makePipe({kind:'header',header:'water'},[[-2.4,HY.water,-ZH],[-2.4,HY.water,ZH]],{r:0.08});
 makePipe({kind:'header',header:'acid'},[[-2.4,HY.acid,ZH],[-2.4,HY.acid,-ZH]],{r:0.08});
-['brine','water','acid'].forEach(h=>[-1,1].forEach(s=>makePipe({kind:'header',header:h},[[HDR[h].x0,HY[h],s*ZH],[HX1,HY[h],s*ZH]],{r:0.08})));
+if(NACL)makePipe({kind:'header',header:'nacl'},[[-2.4,HY.nacl,ZH],[-2.4,HY.nacl,-ZH]],{r:0.08});
+FEED_HDRS.forEach(h=>[-1,1].forEach(s=>makePipe({kind:'header',header:h},[[HDR[h].x0,HY[h],s*ZH],[HX1,HY[h],s*ZH]],{r:0.08})));
 // collect headers on both bank axes → cross-ties → exactly three lines off the skid, side by side
 ['spent','eluate','sulfate'].forEach(h=>[-1,1].forEach(s=>makePipe({kind:'header',header:h},[[HX0,HY[h],s*ZH],[HDR[h].x1,HY[h],s*ZH]],{r:0.08})));
 // all three collect cross-ties stacked at x XC (mirror of the feed cross-ties at x −2.4): spent leaves to −Z, sulfate to +Z, eluate along z 0
@@ -822,8 +851,13 @@ cols.forEach((c,i)=>{const x=c.position.x,zc=c.position.z,s=Math.sign(zc),k=i%4,
   Object.keys(LINES).forEach(ln=>{const rs=LINES[ln],xl=x+ROLES[rs[0]].dx,yj=Math.max.apply(null,rs.map(r=>HY[ROLES[r].h]));
     const run=[[xl,yj,s*ZV],[xl,YS,s*ZV],[xl,YS,zc],[x,YS,zc]];
     if(rs.length===1){makePipe({kind:'branch',col:i,role:rs[0]},[[xl,yj,s*ZH]].concat(run),{r:0.04});return;}
-    rs.forEach(r=>{const y=HY[ROLES[r].h];makePipe({kind:'branch',col:i,role:r},[[xl,y,s*ZH],[xl,y,s*ZV]].concat(y<yj?[[xl,yj,s*ZV]]:[]),{r:0.035});});
-    makePipe({kind:'service',col:i,line:ln},run,{r:0.04});});
+    // header levels high → low: the lowest role rises to the level above it; each riser stretch it then shares with the roles
+    // under it is a service piece of its own (roles = who can flow there); the top run carries the whole line
+    const hy=rs.map(r=>HY[ROLES[r].h]).sort((a,b)=>b-a);
+    rs.forEach(r=>{const y=HY[ROLES[r].h],j=hy.indexOf(y);
+      makePipe({kind:'branch',col:i,role:r},[[xl,y,s*ZH],[xl,y,s*ZV]].concat(j>0&&j===hy.length-1?[[xl,hy[j-1],s*ZV]]:[]),{r:0.035});});
+    for(let j=hy.length-2;j>=1;j--)makePipe({kind:'service',col:i,line:ln,roles:rs.filter(r=>HY[ROLES[r].h]<=hy[j])},[[xl,hy[j],s*ZV],[xl,hy[j-1],s*ZV]],{r:0.04});
+    makePipe({kind:'service',col:i,line:ln,roles:rs},run,{r:0.04});});
   makePipe({kind:'spool',col:i,end:'top'},[[x,YS,zc],[x,TOPN,zc]],{r:0.05});
   const yo=Math.max.apply(null,OUT_ROLES.map(r=>HY[ROLES[r].h]));
   makePipe({kind:'spool',col:i,end:'bot'},[[x,BOTN,zc],[x,YB,zc],[xo,YB,zc],[xo,YB,s*ZV],[xo,yo,s*ZV]],{r:0.05});
@@ -840,10 +874,10 @@ const FR=[{id:'Fr-1',li:'44',ca:'846',mg:'1902',mn:'—',prod:false},{id:'Fr-2',
 const state={tH:0,play:true,speed:1,hl:null,autoRot:false,labels:true,xray:false};
 const H_PER_S=1/20;                                   // ×1: one process hour = 20 s
 const GREY=0x55606a,HOLD_C=0x7d8790,SEL_DWELL=0.125;  // closed actuator, hold bar, selector dwell per column (h)
-const STEP_C={sorption:C.brine,hold:HOLD_C,wash:C.wash,desorb:C.acid,wash2:C.wash2};
+const STEP_C={sorption:C.brine,hold:HOLD_C,wash:C.wash,desorb:C.acid,wash2:W2C};
 // THE map: step → open valves and the medium each one carries (desorption splits by fraction). Everything else derives from it.
 const FLOWS={sorption:{brineIn:C.brine,spentOut:C.brine},hold:{},wash:{waterIn:C.wash,spentOut:C.wash},
-  desorbProd:{acidIn:C.acid,eluateOut:C.eluate},desorbTail:{acidIn:C.acid,sulfateOut:C.sulfate},wash2:{waterIn:C.wash2,sulfateOut:C.wash2}};
+  desorbProd:{acidIn:C.acid,eluateOut:C.eluate},desorbTail:{acidIn:C.acid,sulfateOut:C.sulfate},wash2:NACL?{naclIn:C.nacl,sulfateOut:C.nacl}:{waterIn:C.wash2,sulfateOut:C.wash2}};
 function flowsOf(s){return FLOWS[s.step==='desorb'?(FR[s.frac].prod?'desorbProd':'desorbTail'):s.step];}
 function stepKey(s){return s.step==='hold'?'sorption':s.step;}           // highlight groups hold with its sorption slot
 const STEP_HDR={};STEPS.forEach(st=>{const hs=new Set();(st==='desorb'?['desorbProd','desorbTail']:[st]).forEach(f=>Object.keys(FLOWS[f]).forEach(r=>hs.add(ROLES[r].h)));STEP_HDR[st]=hs;});
@@ -866,7 +900,7 @@ function pipeState(p){const S=snap,hl=state.hl;
     if(p.kind==='branch')hex=f[p.role]!==undefined?f[p.role]:null;
     // one rule for every shared stretch: colour of the open role that feeds it. Assumes exactly one inlet (and one outlet)
     // is open per step — FLOWS guarantees it; two open inlets on one line would short the headers
-    else if(p.kind==='service')hex=openHex(f,r=>ROLES[r].line===p.line);
+    else if(p.kind==='service')hex=openHex(f,r=>p.roles.indexOf(r)>=0);
     else if(p.kind==='spool')hex=openHex(f,r=>ROLES[r].top===(p.end==='top'));
     else if(p.kind==='sample')hex=p.col===S.sel?C.brine:null;
     return {hex,dir:-1,lit,slow:s.step==='desorb'};}                 // every step runs top → down: always along the point order
@@ -880,9 +914,9 @@ function paintValves(){const S=snap;openCount=0;
       tmpC.setHex(on?f[r]:GREY);if(!lit)tmpC.multiplyScalar(0.4);a.color.copy(tmpC);
       if(on&&lit){a.emissive.copy(tmpC);a.emissiveIntensity=0.32;}else{a.emissive.setHex(0);a.emissiveIntensity=0;}});});}
 
-/* EC on the spent header (water wash 1 drives it down to set-point), pH on the sulfate header (wash 2 brings it back above 6) */
+/* EC on the spent header (water wash 1 drives it down to set-point), pH on the sulfate header (wash 2 brings it back above 6; NaCl pH 10 to ≈ 7) */
 function ecNow(S){const w=S.st.find(s=>s.step==='wash');return w?2+238*Math.exp(-4.5*w.tIn/ARM.dur.wash):240;}
-function phNow(S){const w=S.st.find(s=>s.step==='wash2');if(w)return 1.6+5.0*Math.pow(w.tIn/ARM.dur.wash2,0.8);
+function phNow(S){const w=S.st.find(s=>s.step==='wash2');if(w)return 1.6+(NACL?5.4:5.0)*Math.pow(w.tIn/ARM.dur.wash2,0.8);
   return S.fl.some(f=>f.acidIn!==undefined&&f.sulfateOut!==undefined)?1.2:null;}
 function nmrInPpm(t){return ARM.ppm*(1+0.012*Math.sin(t*41.3)+0.008*Math.sin(t*113.7+1.3));}
 function lastStop(tH){let best=null;                       // most recent stop on breakthrough at or before tH
@@ -892,21 +926,22 @@ function lastStop(tH){let best=null;                       // most recent stop o
 const el=id=>document.getElementById(id);
 (function(){const tb=el('frbody');FR.forEach((f,i)=>{const tr=document.createElement('tr');tr.dataset.f=i;tr.innerHTML=`<td>${f.id}</td><td>${f.li}</td><td>${f.ca}</td><td>${f.mg}</td><td>${f.mn}</td><td class="${f.prod?'prod':'waste'}">${f.prod?'eluate':'sulfate'}</td>`;tb.appendChild(tr);});})();
 function setTxt(id,t,col){const e=el(id);e.textContent=t;e.style.color=col||'';}
-function refreshUI(){const S=snap,n=S.sorbing.length,holds=[],wash=[],des=[];
-  S.st.forEach((s,c)=>{if(s.step==='hold')holds.push(c);if(s.step==='wash'||s.step==='wash2')wash.push(c);if(s.step==='desorb')des.push(c);});
+function refreshUI(){const S=snap,n=S.sorbing.length,holds=[],wash=[],des=[],nw=[];
+  S.st.forEach((s,c)=>{if(s.step==='hold')holds.push(c);if(WATER_STEPS.indexOf(s.step)>=0)wash.push(c);else if(s.step==='wash2')nw.push(c);if(s.step==='desorb')des.push(c);});
   const cn=a=>a.map(c=>'C'+(c+1)).join(' ');
   setTxt('clock','t '+S.tH.toFixed(2)+' h');
   setTxt('hSorb',n+' on sorption ('+SORB_TXT+') · '+cn(S.sorbing),'#7fc0ff');   // holds: stop line below + Gantt
   setTxt('hP101',(n*ARM.brinePerCol)+' m³/h · '+n+' × '+ARM.brinePerCol,'#2e86de');
   setTxt('hP201',wash.length?'run · '+cn(wash)+' · '+(wash.length*ARM.washPerCol)+'/'+P201_MAX+' m³/h':'standby',wash.length?'#5ad6e8':'#92a3b0');
   setTxt('hP301',des.length?'run · '+cn(des)+' · top↓':'standby',des.length?'#ff9f43':'#92a3b0');
+  if(NACL)setTxt('hP401',nw.length?'run · '+cn(nw)+' · '+(nw.length*ARM.washPerCol)+'/'+P401_MAX+' m³/h':'standby',nw.length?hx(C.nacl):'#92a3b0');
   setTxt('hNin',nmrInPpm(S.tH).toFixed(1),'#7fc0ff');
   const o=S.sel>=0?outletPpm(S.sel,S.tH):null;setTxt('hNout',S.sel>=0?'C'+(S.sel+1)+' · '+o.toFixed(1)+' ppm':'—','#7fc0ff');
   setTxt('hSet',(ARM.ppm*BT_SET).toFixed(1)+' ppm ('+Math.round(BT_SET*100)+'%)');
   let rec=0;for(let c=0;c<8;c++)rec+=cycleRecovery(c,S.st[c].k-1);setTxt('hRec',(rec/8*100).toFixed(1)+' %','#4fe0b0');
   const ec=ecNow(S),ph=phNow(S),ew=S.st.some(s=>s.step==='wash'),pw=S.st.some(s=>s.step==='wash2');   // ▾ EC falling on wash 1, ▴ pH rising on wash 2
   setTxt('ecval',ec.toFixed(ec<20?1:0)+' mS'+(ew?'▾':''),ew?'#5ad6e8':'#92a3b0');
-  setTxt('phval',ph===null?'pH —':'pH '+ph.toFixed(2)+(pw?'▴':''),ph===null?'#92a3b0':ph>6?'#4fe0b0':'#ff9f43');
+  setTxt('phval',ph===null?'pH —':'pH '+ph.toFixed(2)+(pw?'▴':''),ph===null?'#92a3b0':ph>6?hx(W2C):'#ff9f43');
   setTxt('hValves','valves: '+openCount+' open of '+(ROLE_KEYS.length*8));
   const ls=lastStop(S.tH);
   el('hStop').innerHTML=holds.length?holds.map(c=>'<b style="color:#c9d3da">C'+(c+1)+' — stop on breakthrough</b> · valves shut').join(' '):
@@ -925,7 +960,7 @@ function refreshUI(){const S=snap,n=S.sorbing.length,holds=[],wash=[],des=[];
   nmrInDisp.setVal('NMR-in · Li ppm',nmrInPpm(S.tH).toFixed(1),'#7fc0ff');
   nmrOutDisp.setVal(S.sel>=0?'NMR-out · C'+(S.sel+1)+' ppm':'NMR-out',o!==null?o.toFixed(1):'—',o!==null&&o>=ARM.ppm*BT_SET*0.97?'#ff9f43':'#7fc0ff');
   ecDisp.visible=true;ecDisp.setVal('EC-101 · mS/cm',ec.toFixed(ec<20?1:0),ew?'#5ad6e8':'#9aa7b2');
-  phDisp.visible=ph!==null;if(ph!==null)phDisp.setVal('pH-101',ph.toFixed(2),ph>6?'#4fe0b0':'#ff9f43');
+  phDisp.visible=ph!==null;if(ph!==null)phDisp.setVal('pH-101',ph.toFixed(2),ph>6?hx(W2C):'#ff9f43');
   S.st.forEach((s,c)=>{const f=s.step==='sorption';if(colLabels[c].userData.f!==f){colLabels[c].userData.f=f;colLabels[c].update(f);}});
   drawGantt();}
 
@@ -961,9 +996,10 @@ const HOME={r:46,t:0.9,p:1.0,target:new T.Vector3(-3,1.8,0)};
 function resetView(){ctrl.tR=HOME.r;ctrl.tT=HOME.t;ctrl.tP=HOME.p;ctrl.target.copy(HOME.target);}
 let drag=null;const dom=renderer.domElement;
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}function tdist(e){const a=e.touches[0],b=e.touches[1];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);}
-function down(e){const r=e.button===2||e.shiftKey||(e.touches&&e.touches.length===2);drag={x:e.clientX||(e.touches&&e.touches[0].clientX),y:e.clientY||(e.touches&&e.touches[0].clientY),pan:r,moved:0};if(e.touches&&e.touches.length===2){drag.pinch=tdist(e);drag.pan=true;}}
-function move(e){if(!drag)return;const cx=e.clientX||(e.touches&&e.touches[0].clientX),cy=e.clientY||(e.touches&&e.touches[0].clientY);const dx=cx-drag.x,dy=cy-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);
-  if(e.touches&&e.touches.length===2&&drag.pinch){const d=tdist(e);ctrl.tR=clamp(ctrl.tR*drag.pinch/d,9,110);drag.pinch=d;drag.x=cx;drag.y=cy;return;}
+function pt(e){const t=e.touches;if(!t||!t.length)return [e.clientX,e.clientY];return t.length===2?[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2]:[t[0].clientX,t[0].clientY];}   // two fingers: their midpoint
+function down(e){const r=e.button===2||e.shiftKey||(e.touches&&e.touches.length===2),[x,y]=pt(e);drag={x,y,pan:r,moved:0};if(e.touches&&e.touches.length===2){drag.pinch=tdist(e);drag.pan=true;}}
+function move(e){if(!drag)return;const [cx,cy]=pt(e);const dx=cx-drag.x,dy=cy-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);
+  if(e.touches&&e.touches.length===2&&drag.pinch){const d=tdist(e);ctrl.tR=clamp(ctrl.tR*drag.pinch/d,9,110);drag.moved+=Math.abs(d-drag.pinch);drag.pinch=d;}   // pinch zooms, the midpoint pans (below)
   if(drag.pan){const k=ctrl.radius*0.0016;const right=new T.Vector3().setFromMatrixColumn(camera.matrix,0),up=new T.Vector3().setFromMatrixColumn(camera.matrix,1);ctrl.target.addScaledVector(right,-dx*k);ctrl.target.addScaledVector(up,dy*k);ctrl.target.y=clamp(ctrl.target.y,0,10);}
   else{ctrl.tT-=dx*0.006;ctrl.tP=clamp(ctrl.tP-dy*0.006,0.16,1.46);}drag.x=cx;drag.y=cy;}
 function up(e){if(drag&&drag.moved<6)pick(e);drag=null;}
@@ -987,7 +1023,7 @@ document.querySelectorAll('.spd').forEach(b=>b.onclick=()=>{state.speed=+b.datas
 el('btnReset').onclick=resetView;el('btnRot').onclick=()=>{state.autoRot=!state.autoRot;refreshUI();};
 el('btnXray').onclick=()=>setXray(!state.xray);
 el('btnLabels').onclick=()=>{state.labels=!state.labels;labelGroup.visible=state.labels;refreshUI();};
-el('btnPanels').onclick=()=>{const h=document.body.classList.toggle('panels-hidden');el('btnPanels').dataset.on=h?'1':'0';el('btnPanels').textContent=h?'Show':'Hide';};
+el('btnPanels').onclick=()=>{const h=document.body.classList.toggle('panels-hidden');el('btnPanels').dataset.on=h?'1':'0';el('btnPanels').textContent=h?'Show':'Hide';el('btnPanels').title=h?'Show panels':'Hide panels';if(h)el('info').classList.remove('show');};
 /* Help overlay: closes on ×, Esc, a click outside the box, or Help again; ? / H toggle it */
 (function(){const h=el('help'),b=el('btnHelp');if(!h||!b)return;
   const isOpen=()=>h.classList.contains('show');
@@ -1012,6 +1048,228 @@ makeDraggable(el('modebar'),el('mbDrag'));
       if(sr.height&&hb+8>sr.top)st.style.visibility='hidden';}};
   fit();addEventListener('resize',fit);setTimeout(fit,400);})();
 
+/* ---------- TOUR — guided tour (English). A step panel at the top that rings the controls it talks about, flies the camera and pins
+   DOM markers on the equipment; every number comes from ARM / SCHED / LAYOUT. No backdrop: the page stays fully usable while it is open.
+   Opens from the Tour button (or T), the button in Help, or ?tour=N in the URL (N = 1-based step). Closing restores the camera and
+   the step highlight the tour set (the viewer's own clicks are kept). API: window.PILOT_TOUR {open(i), close(), next(), back(), state()} ---------- */
+const TOUR_CSS=`
+#btnTour{color:var(--accent);border-color:#21d4c466;font-weight:600}
+#btnTour[data-on="1"]{background:#21d4c41f;border-color:var(--accent)}
+#tour{position:fixed;top:16px;left:12px;width:380px;z-index:15;padding:0;display:none;touch-action:auto}
+#tour.show{display:block}
+#tourHead{display:flex;align-items:flex-start;gap:10px;padding:12px 12px 4px 16px}
+#tourHead h2{margin:.25em 0 0;font-size:15px;font-weight:650;line-height:1.2;letter-spacing:-.005em}
+#tourX{margin-left:auto;flex:none;appearance:none;border:1px solid var(--stroke);background:#0e1721;color:var(--muted);width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:16px;line-height:1}
+#tourX:hover{color:var(--ink);border-color:#33485a}
+#tourBody{padding:4px 16px 0;font-size:12.5px;line-height:1.5;color:#c9d6de;max-height:42vh;overflow-y:auto}
+#tourBody b{color:var(--ink);font-weight:600}
+#tourBody .cs{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+#tourLive{font-family:var(--mono);font-size:10.5px;color:var(--accent);padding:7px 16px 0}
+#tourLive:empty{display:none}
+#tourTry{margin:9px 16px 0;padding:6px 10px;border:1px dashed #21d4c488;border-radius:8px;font-size:12px;color:var(--accent);display:none}
+#tourTry.show{display:block} #tourTry.done{border-style:solid;background:#21d4c418}
+#tourFoot{display:flex;align-items:center;gap:6px;padding:11px 12px 12px 16px}
+#tourDots{display:flex;gap:3px;flex-wrap:wrap;margin-right:auto}
+#tourDots i{width:6px;height:6px;border-radius:50%;background:#2a3a46;cursor:pointer}
+#tourDots i.on{background:var(--accent)} #tourDots i.seen{background:#1f6f69}
+.tbtn{appearance:none;border:1px solid var(--stroke);background:#0e1721;color:var(--ink);height:30px;padding:0 12px;border-radius:8px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.tbtn:hover{border-color:#33485a} .tbtn:disabled{opacity:.35;cursor:default}
+.tbtn.pri{border-color:var(--accent);color:var(--accent)}
+#helpTour{margin-left:auto}
+#helpTour+#helpClose{margin-left:0}
+.tourRing{position:fixed;z-index:14;pointer-events:none;border:2px solid var(--accent);border-radius:11px;display:none;animation:tourPulse 1.4s ease-in-out infinite}
+@keyframes tourPulse{0%,100%{box-shadow:0 0 0 0 #21d4c4b0}50%{box-shadow:0 0 0 7px #21d4c400}}
+.tourMk{position:fixed;z-index:4;pointer-events:none;display:none;width:0;height:0}
+.tourMk .d{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);background:#21d4c433;box-sizing:border-box;animation:tourPulse 1.4s ease-in-out infinite}
+.tourMk.l .t{left:auto;right:12px}
+.tourMk .t{position:absolute;left:12px;top:-21px;white-space:nowrap;font-size:11px;font-weight:600;color:var(--ink);background:#0a131add;border:1px solid #21d4c488;border-radius:6px;padding:2px 7px}
+body.help-open #tour,body.help-open .tourRing,body.help-open .tourMk{display:none!important}
+@media (prefers-reduced-motion:reduce){.tourRing,.tourMk .d{animation:none}}
+`;
+const PILOT_TOUR=(function(){
+  const st=document.createElement('style');st.textContent=TOUR_CSS;document.head.appendChild(st);
+  const fmtH=h=>h<1?Math.round(h*60)+' min':h.toFixed(2)+' h';
+  const sw=c=>'<span class="cs" style="background:'+hx(c)+'"></span>';
+  const cn=a=>a.length?a.map(c=>'C'+(c+1)).join(' '):'none right now';
+  const d=ARM.dur,SET=(ARM.ppm*BT_SET).toFixed(1),W2N=NACL?'NaCl wash':'water wash 2';
+  const SRC=ARM.pondSrc||('Great Salt Lake '+ARM.name.toLowerCase()+' brine');
+  const h1=document.querySelector('#brand h1'),NAME=h1?h1.textContent:'DLE pilot';
+  const HOMEV={t:HOME.target.toArray(),r:HOME.r,th:HOME.t,ph:HOME.p};
+  const OVER={t:[-2.5,1.4,0],r:38,th:0.3,ph:0.86};                   // the whole skid side-on: pond on the left, tanks on the right
+  const BATTERY=[0,2.6,0];
+  const NARROW=()=>matchMedia('(max-width:820px)').matches;           // phones: the CSS hides Flow streams and the snapshot there
+  const val=x=>typeof x==='function'?x():x;                          // a step text may be a function of the window
+  // live line under the body: which columns are in the highlighted step right now
+  const liveStep=(step,name)=>()=>{const on=[],hold=[];snap.st.forEach((s,c)=>{if(s.step===step)on.push(c);else if(step==='sorption'&&s.step==='hold')hold.push(c);});
+    return 'Now on '+name+': '+cn(on)+(hold.length?' · hold: '+cn(hold):'');};
+  /* steps: title, body (HTML), cam ('home' | {t,r,th,ph} | none = stay), quiet (close-up: scene labels hidden for the step, readings kept), ui (selector → one ring per element; [selectors] → one ring
+     round them all), marks [[Object3D | [x,y,z], text, 'l' = text on the left]], hl (step to highlight | null = clear | none = leave), try {sel, txt, ok}, live () → text */
+  const S=[
+    {title:'What you are looking at',cam:OVER,hl:null,
+     body:'A live 3D model of the <b>'+NAME+'</b>: one skid that extracts lithium from '+SRC+' (feed Li ≈ '+ARM.ppm+' ppm). '+
+       'In this view the feed runs from left to right: <b>pond → pump P-101 → filters → valve battery → 8 columns</b>; products and tails collect in the tanks on the right. '+
+       'Everything moves on a process clock.<br>Use <b>Next</b> / <b>Back</b> or the ← → keys; Esc closes. The page stays fully usable while the tour is open.',
+     marks:[[pondG,'Accumulation pond'],[p101,'P-101 brine pump'],[[-8.3,1.6,0],'Filtration 50 → 10 → 1 µm → UF'],[BATTERY,'Valve battery'],
+       [cols[1],'Bank A · C1–C4'],[cols[6],'Bank B · C5–C8'],[eluateT,'Product & tail tanks']]},
+    {title:'Eight columns in two banks',cam:{t:[0,2.4,0],r:16,th:0.3,ph:1.08},quiet:true,hl:null,
+     body:'<b>C1–C4</b> stand in bank A, <b>C5–C8</b> in bank B, either side of the valve battery. Each is a radial-flow vessel (~20 L, 20 kg of LMO sorbent) with just three pipes: '+
+       'the <b>brine line</b> and the <b>service line</b> ('+SVC+') tee into the top nozzle; one <b>outlet line</b> leaves the bottom through its flowmeter FT. '+
+       'Every step runs <b>top → down</b>. Click a column for its card; <b>Transparent</b> shows the quarter-section.',
+     marks:[[[0,CB+2.4,-ZC],'Bank A · C1–C4'],[[0,CB+2.4,ZC],'Bank B · C5–C8'],[[COLX[3]-0.15,TOPN+0.1,ZC],'top nozzle: brine + service line'],[fts[7],'FT-8 on the outlet line']]},
+    {title:'The carousel',cam:'home',hl:null,ui:['#carousel'],
+     body:'All eight columns run the same cycle, <b>P = '+ARM.P.toFixed(2)+' h</b>, each one <b>P/8 = '+fmtH(SLOT)+'</b> behind its neighbour: '+
+       'sorption ('+fmtH(d.sorption)+') → '+W1+' ('+fmtH(d.wash)+') → desorption ('+fmtH(d.desorb)+') → '+W2N+' ('+fmtH(d.wash2)+'). '+
+       'So at any moment <b>'+SORB_TXT+' of 8</b> columns are on sorption while the rest regenerate.<br>'+
+       'The <b>Carousel</b> chart (bottom right): one row per column, colour = step, the white line = now. A grey bar is a <b>hold</b> after a stop on breakthrough.',
+     live:()=>'cycle '+(Math.floor(snap.tH/ARM.P)+1)+' · t '+snap.tH.toFixed(2)+' h · on sorption: '+cn(snap.sorbing)},
+    {title:'Step 1 — sorption',cam:OVER,hl:'sorption',ui:['.lrow[data-step="sorption"]'],
+     body:sw(C.brine)+'<b>Blue = brine.</b> P-101 pumps it through the filters and past NMR-in into the brine header; each sorbing column takes <b>'+ARM.brinePerCol+' m³/h</b> into its top, '+
+       'through the bed and out of the bottom to the <b>spent-brine</b> tank. Sorption lasts up to <b>'+ARM.sorbTxt+'</b> and loads '+CAP_TXT+' Li. '+
+       '<b>NMR-out</b> samples the outlets in turn; when one reaches <b>'+SET+' ppm</b> ('+Math.round(BT_SET*100)+' % of the feed) the PLC stops that column early and it <b>holds</b> (grey, valves shut) until its slot ends.<br>'+
+       'The highlight dims every other step.',
+     marks:[[pondG,'Pond'],[p101,'P-101'],[nmrOut,'NMR-out'],[spentT,'Spent brine']],live:liveStep('sorption','sorption')},
+    {title:'Step 2 — '+W1,cam:OVER,hl:'wash',ui:['.lrow[data-step="wash"]'],
+     body:sw(C.wash)+'<b>Light blue = fresh water.</b> P-201 pushes the brine left in the bed down to the spent-brine tank, '+ARM.washPerCol+' m³/h per column. '+
+       '<b>EC-101</b> on the spent line ends the wash when the conductivity has dropped to its set-point ('+fmtH(d.wash)+' in the schedule).',
+     marks:[[freshT,'Fresh water'],[p201,'P-201'],[ecMeter,'EC-101'],[spentT,'Spent brine']],live:liveStep('wash',W1)},
+    {title:'Step 3 — desorption',cam:OVER,hl:'desorb',ui:['.lrow[data-step="desorb"]','#fractab'],
+     body:()=>sw(C.acid)+'<b>Orange = 0.8 M H₂SO₄.</b> P-301 sends the acid down the service line into the top, the same way as the brine'+(DES_MAX>1?', up to '+DES_MAX+' columns at once':'')+'. '+
+       'It strips the lithium in '+fmtH(d.desorb)+', taken as <b>5 timed fractions</b>: '+sw(C.eluate)+'Fr-2 and Fr-3 are lithium-rich and go to the <b>eluate</b> tank (~6000 ppm Li, ≈'+ARM.enrich+'× the feed); '+
+       sw(C.sulfate)+'Fr-1, Fr-4 and Fr-5 go to <b>sulfate</b>.'+(NARROW()?'':' While a column desorbs, the legend shows the fraction table with the current one marked.'),
+     marks:[[acidT,'H₂SO₄ 0.8 M'],[p301,'P-301'],[eluateT,'Eluate (product)'],[sulfateT,'Sulfate (tails)']],live:liveStep('desorb','desorption')},
+    NACL?{title:'Step 4 — NaCl wash, pH 10',cam:OVER,hl:'wash2',ui:['.lrow[data-step="wash2"]'],
+     body:sw(C.nacl)+'<b>Green = NaCl at pH 10.</b> After the acid, P-401 sends NaCl solution from tank <b>T-401</b> along its own header and the service line into the top; the effluent goes to the <b>sulfate</b> tank. '+
+       '<b>pH-101</b> on the sulfate line ends the wash when the outlet is back to <b>pH ≈ 7</b> ('+fmtH(d.wash2)+' in the schedule). '+
+       'So the next brine never meets an acidic bed — in a bromide-rich brine Mn(IV) would oxidise Br⁻ to Br₂.',
+     marks:[[naclT,'T-401 NaCl pH 10'],[p401,'P-401'],[phMeter,'pH-101'],[sulfateT,'Sulfate']],live:liveStep('wash2','NaCl wash')}
+    :{title:'Step 4 — water wash 2',cam:OVER,hl:'wash2',ui:['.lrow[data-step="wash2"]'],
+     body:sw(C.wash2)+'<b>Green-cyan = water wash 2.</b> After the acid, P-201 rinses the bed again with fresh water down the service line; the rinse goes to the <b>sulfate</b> tank. '+
+       '<b>pH-101</b> on the sulfate line ends it once the outlet pH is back above 6 ('+fmtH(d.wash2)+' in the schedule). Then the column is ready for brine again.',
+     marks:[[freshT,'Fresh water'],[p201,'P-201'],[phMeter,'pH-101'],[sulfateT,'Sulfate']],live:liveStep('wash2','water wash 2')},
+    {title:'The valve battery',cam:{t:[0,2.4,0],r:13,th:1.2,ph:0.55},quiet:true,hl:null,ui:['#hValves'],
+     body:'The middle of the skid: <b>feed headers</b> run high ('+FEED_HDRS.join(', ').replace('nacl','NaCl')+'), <b>collect headers</b> low (spent, eluate, sulfate). '+
+       'Each column has <b>'+NV+' actuated valves</b> here — '+NVT+' in all, none on the columns; the PLC opens one inlet and one outlet per column for its step. '+
+       '<b>An open actuator takes the colour of its medium; a shut one is grey.</b> The HMI counts the open ones. Click any valve to see its duty.',
+     marks:[[[HX0,HDR.brine.y+0.25,ZH],'Feed headers (high)'],[[HX1,HDR.eluate.y,ZH],'Collect headers (low)'],[valves[5].brineIn,'Brine-in valve · C6']]},
+    {title:'Analysers and control',cam:{t:[3.8,1.6,0.6],r:13,th:1.05,ph:0.95},quiet:true,hl:null,
+     body:'At the outlet end a thin sample line taps every column\'s outlet: the <b>sample selector</b> passes the sorbing columns one by one to <b>NMR-out</b>, whose screen shows that column\'s outlet Li '+
+       '(orange near the '+SET+' ppm stop set-point). <b>EC-101</b> on the spent line ends the '+W1+', <b>pH-101</b> on the sulfate line ends the '+W2N+'. '+
+       'The <b>PLC cabinet</b> runs the whole carousel on its own.',
+     marks:[[selector,'Sample selector','l'],[nmrOut,'NMR-out'],[ecMeter,'EC-101'],[phMeter,'pH-101'],[plcUnit,'PLC']]},
+    {title:'Live readings and key figures',cam:'home',hl:null,ui:['#hmi','#stats'],
+     body:'<b>HMI</b> (left, live): columns on sorption, pump duties (P-101 brine, P-201 water, P-301 acid'+(NACL?', P-401 NaCl':'')+'), NMR-in · out, the stop set-point ('+SET+' ppm) with the average recovery, '+
+       'EC-101 · pH-101 and the open valves; below them the last stop on breakthrough.<br><b>Process snapshot</b>: the headline figures — '+CAP_TXT+' Li capacity, >85 % recovery, eluate ~6000 ppm, '+
+       '~'+KG_CYCLE+' kg Li₂CO₃ per cycle, '+ARM.cyclesDay+' cycles and ~'+ARM.liDay+' kg Li₂CO₃ a day. (On short or narrow screens the snapshot steps aside for the HMI.)'},
+    {title:'Run, pause and speed',cam:'home',ui:[['#btnPlay','.spd','#clock']],
+     body:'The <b>process clock</b> (t … h) drives everything on the page. <b>⏸ / ▶</b> pauses and runs it. <b>×0.5 · ×1 · ×2</b> set the speed — at ×1 one process hour takes 20 s, '+
+       'so a full '+ARM.P.toFixed(2)+' h cycle takes '+Math.round(ARM.P/H_PER_S)+' s. Pause to read the valves and pipes at leisure.',
+     try:{sel:'#btnPlay, .spd',txt:'Try it: click ⏸ to pause the clock (▶ runs it again), or pick a speed.',ok:'Done — the clock follows your choice.'}},
+    {title:'Show one step at a time',hl:null,ui:[['#legend .lrow[data-step]'],'#gantt'],
+     body:()=>'There is no mode switch: all steps run at once, in different columns. To follow one, '+
+       (NARROW()?'<b>tap its bar in the Carousel chart</b>':'<b>click its row in Flow streams</b> (top right) or <b>a bar in the Carousel chart</b>')+' — '+
+       'that step\'s pipes, valves and bars light up and the rest dims. '+
+       (NARROW()?'Tap the same bar again to show everything.':'Acid, eluate and sulfate light up together: they are one step, desorption. Click the same row or bar again to show everything.'),
+     try:{sel:'.lrow[data-step], #gantt',txt:()=>NARROW()?'Try it: tap a bar in the Carousel chart, then tap it again to clear.':'Try it: click a row in Flow streams, then click it again to clear.',
+       ok:()=>NARROW()?'Done — tap the same bar again to show all steps.':'Done — click the same row again to show all steps.'}},
+    {title:'Labels, see-through, panels',ui:['#btnLabels','#btnXray','#btnPanels','#mbDrag'],
+     body:'<b>🏷</b> hides or shows the labels above the equipment, the column tags and the live NMR, EC and pH readouts (the HMI keeps them). <b>Transparent</b> makes pipe walls, column shells and tank walls see-through, so the flow shows inside. '+
+       '<b>Hide</b> clears all panels for an open view — a click on equipment still opens its card; the same button (now <b>Show</b>) brings them back. Drag the bottom bar by <b>⠿</b>.',
+     try:{sel:'#btnLabels',txt:'Try it: click 🏷 to hide the labels (click again to bring them back).',ok:'Done — 🏷 toggles them back.'}},
+    {title:'Camera and details',ui:['#btnRot','#btnReset','#btnHelp','#btnTour'],
+     body:'<b>Drag</b> to orbit, <b>scroll</b> to zoom, <b>right-drag</b> (or Shift-drag) to pan; on a touch screen one finger orbits, two fingers zoom (pinch) and pan. <b>Hover</b> any equipment for its name, <b>click</b> it for a details card. '+
+       '<b>◴</b> auto-rotates, <b>⌂</b> resets the view.<br><b>Help</b> (or ?) has all of this on one page; <b>Tour</b> (or T) brings this guide back.',
+     try:{sel:'#btnReset',txt:'Try it: orbit away, then click ⌂.',ok:'Done — that is the home view.'}}
+  ];
+  const N=S.length;
+  // DOM: Tour button after Help, the panel, a button in the Help header
+  const btn=document.createElement('button');btn.className='ibtn';btn.id='btnTour';btn.dataset.on='0';btn.textContent='Tour';btn.title='Guided tour: what you see and what to click (T)';
+  const hb=el('btnHelp');if(hb)hb.insertAdjacentElement('afterend',btn);else el('modebar').appendChild(btn);
+  const P=document.createElement('div');P.id='tour';P.className='panel';P.setAttribute('role','dialog');P.setAttribute('aria-labelledby','tourTitle');
+  P.innerHTML='<div id="tourHead"><div><div class="eyebrow" id="tourStep"></div><h2 id="tourTitle"></h2></div><button id="tourX" title="Close the tour (Esc)">×</button></div>'+
+    '<div id="tourBody"></div><div id="tourLive"></div><div id="tourTry"></div>'+
+    '<div id="tourFoot"><div id="tourDots"></div><button class="tbtn" id="tourBack">◂ Back</button><button class="tbtn pri" id="tourNext">Next ▸</button></div>';
+  document.body.appendChild(P);
+  for(let i=0;i<N;i++){const dt=document.createElement('i');dt.title=(i+1)+'. '+S[i].title;dt.onclick=()=>go(i);el('tourDots').appendChild(dt);}
+  const hh=el('helpHead'),hc=el('helpClose');
+  if(hh&&hc){const b=document.createElement('button');b.id='helpTour';b.className='tbtn pri';b.textContent='Take the tour ▸';b.title='Step-by-step guided tour';
+    hh.insertBefore(b,hc);b.onclick=()=>{hc.click();open(0);};}
+
+  let isOpen=false,cur=0,seen=new Set(),saved=null,tourHl,fly=null,rings=[],marks=[],tryT=0,hushed=[];
+  const READINGS=new Set([nmrInDisp,nmrOutDisp,ecDisp,phDisp]);
+  function quiet(on){if(!on){hushed.forEach(o=>{o.visible=true;});hushed=[];return;}
+    labelGroup.children.forEach(o=>{if(!READINGS.has(o)&&o.visible){o.visible=false;hushed.push(o);}});}
+  const v3=new T.Vector3(),box3=new T.Box3(),mkPos=new Map();
+  function flyTo(g){if(!g)return;if(g==='home')g=HOMEV;
+    fly=new T.Vector3().fromArray(g.t);ctrl.tR=g.r;ctrl.tP=g.ph;ctrl.tT=g.th+2*Math.PI*Math.round((ctrl.tT-g.th)/(2*Math.PI));}
+  function clearStep(){rings.forEach(r=>r.div.remove());marks.forEach(m=>m.div.remove());rings=[];marks=[];clearTimeout(tryT);quiet(false);}
+  function anchor(a){if(Array.isArray(a))return new T.Vector3().fromArray(a);
+    if(!mkPos.has(a)){a.updateMatrixWorld(true);box3.setFromObject(a);mkPos.set(a,box3.getCenter(new T.Vector3()));}return mkPos.get(a);}
+  function go(i){i=Math.max(0,Math.min(N-1,i|0));const wasClose=isOpen&&S[cur].quiet;cur=i;seen.add(i);const s=S[i];clearStep();
+    (s.ui||[]).forEach(u=>{const sels=Array.isArray(u)?u:[u];const els=[];sels.forEach(q=>document.querySelectorAll(q).forEach(e=>els.push(e)));
+      const groups=Array.isArray(u)?[els]:els.map(e=>[e]);
+      groups.forEach(g=>{if(!g.length)return;const div=document.createElement('div');div.className='tourRing';document.body.appendChild(div);rings.push({div,els:g});});});
+    (s.marks||[]).forEach(m=>{if(!m[0])return;const div=document.createElement('div');div.className='tourMk'+(m[2]==='l'?' l':'');div.innerHTML='<div class="d"></div><div class="t"></div>';
+      div.lastChild.textContent=m[1];document.body.appendChild(div);marks.push({div,p:anchor(m[0])});});
+    if(s.hl!==undefined){setHighlight(s.hl);tourHl=state.hl;}
+    if(s.cam)flyTo(s.cam);else if(wasClose)flyTo('home');          // never leave a stay-put step stuck in a close-up
+    if(s.quiet)quiet(true);
+    el('tourStep').textContent='Tour · '+(i+1)+' / '+N;el('tourTitle').textContent=s.title;el('tourBody').innerHTML=val(s.body);el('tourBody').scrollTop=0;
+    const tr=el('tourTry');tr.classList.toggle('show',!!s.try);tr.classList.remove('done');tr.textContent=s.try?val(s.try.txt):'';
+    el('tourLive').textContent=s.live?s.live():(s.quiet&&state.labels?'Scene labels are off for this close-up; they come back '+(S[i+1]&&S[i+1].quiet?'after the next step.':'on the next step.'):'');
+    el('tourBack').disabled=i===0;el('tourNext').textContent=i===N-1?'Finish':'Next ▸';
+    Array.from(el('tourDots').children).forEach((dt,k)=>{dt.className=k===i?'on':(seen.has(k)?'seen':'');});
+    tick();}
+  const helpOn=()=>document.body.classList.contains('help-open');
+  function open(i){if(helpOn())hc.click();                                          // Help covers the tour: close it first
+    if(!isOpen){saved={t:ctrl.target.toArray(),r:ctrl.tR,th:ctrl.tT,ph:ctrl.tP,hl:state.hl};tourHl=undefined;
+      if(document.body.classList.contains('panels-hidden'))el('btnPanels').click();    // the tour points at the panels
+      const hn=el('hint');if(hn)hn.style.opacity='0';}
+    isOpen=true;P.classList.add('show');btn.dataset.on='1';go(i===undefined?cur:i);}
+  function close(){if(!isOpen)return;isOpen=false;P.classList.remove('show');btn.dataset.on='0';clearStep();
+    if(tourHl!==undefined&&state.hl===tourHl)setHighlight(saved.hl);          // undo only the tour's own highlight
+    flyTo(saved);if(cur===N-1)cur=0;}
+  function next(){if(!isOpen)return;if(cur===N-1)close();else go(cur+1);}
+  function back(){if(isOpen&&cur>0)go(cur-1);}
+  const toggle=()=>isOpen&&!helpOn()?close():open();                        // with Help on top: back to the tour, not out of it
+  btn.onclick=toggle;
+  el('tourX').onclick=close;el('tourNext').onclick=next;el('tourBack').onclick=back;
+  // the viewer takes the camera: stop flying
+  dom.addEventListener('mousedown',()=>{fly=null;});dom.addEventListener('touchstart',()=>{fly=null;},{passive:true});
+  el('btnReset').addEventListener('click',()=>{fly=null;});
+  // "Try it": a click on the named control ticks the step and moves on after a moment (another click restarts the wait)
+  document.addEventListener('click',e=>{if(!isOpen||!e.target.closest)return;const s=S[cur];if(!s.try||!e.target.closest(s.try.sel))return;
+    const tr=el('tourTry');tr.classList.add('done');tr.textContent='✓ '+val(s.try.ok);clearTimeout(tryT);const at=cur;
+    if(at<N-1)tryT=setTimeout(()=>{if(isOpen&&cur===at)go(at+1);},2600);},true);
+  // keys, on document in the capture phase — ahead of Help's own window listener, so Esc with Help open only closes Help: T toggle (from Help too), ← → step, Esc close
+  document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key==='t'||e.key==='T'){toggle();return;}
+    if(helpOn()||!isOpen)return;
+    if(e.key==='ArrowRight'){next();e.preventDefault();}else if(e.key==='ArrowLeft'){back();e.preventDefault();}else if(e.key==='Escape')close();},true);
+  function shown(e){const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'?r:null;}
+  function place(){const ph=P.offsetHeight||240,W=Math.min(380,innerWidth-24);let L=12,R=innerWidth-12;
+    ['brand','legend'].forEach(id=>{const e=el(id),r=e&&shown(e);if(!r||r.top>ph+24)return;
+      if(r.right<innerWidth/2+60)L=Math.max(L,r.right+12);else R=Math.min(R,r.left-12);});
+    let w=W,x=(innerWidth-W)/2;if(R-L>=300){w=Math.min(380,R-L);x=L+(R-L-w)/2;}
+    P.style.width=w+'px';P.style.left=Math.round(x)+'px';
+    // keep clear of the Carousel chart and the bottom bar below it: the body scrolls instead (never shorter than 110 px)
+    let floor=innerHeight-12;['carousel','modebar'].forEach(id=>{const e=el(id),r=e&&shown(e);if(r&&r.left<x+w&&r.right>x&&r.top>60)floor=Math.min(floor,r.top-10);});
+    const B=el('tourBody'),rest=P.offsetHeight-B.offsetHeight;B.style.maxHeight=Math.max(110,floor-P.offsetTop-rest)+'px';}
+  function tick(){
+    if(fly){ctrl.target.lerp(fly,0.1);if(ctrl.target.distanceTo(fly)<0.01){ctrl.target.copy(fly);fly=null;}}
+    if(!isOpen)return;
+    place();
+    rings.forEach(rg=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;rg.els.forEach(e=>{const r=shown(e);if(!r)return;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom);});
+      const s=rg.div.style;if(x1<x0){s.display='none';return;}
+      s.display='block';s.left=(x0-5)+'px';s.top=(y0-5)+'px';s.width=(x1-x0+10)+'px';s.height=(y1-y0+10)+'px';});
+    camera.updateMatrixWorld();
+    marks.forEach(m=>{v3.copy(m.p).project(camera);const s=m.div.style;
+      if(v3.z>1||Math.abs(v3.x)>1.02||Math.abs(v3.y)>1.02){s.display='none';return;}
+      s.display='block';s.left=((v3.x+1)/2*innerWidth)+'px';s.top=((1-v3.y)/2*innerHeight)+'px';});
+    const s=S[cur];if(s.live)el('tourLive').textContent=s.live();}
+  const m=/[?&#]tour(?:=(\d+))?/.exec(location.search+location.hash);
+  if(m)setTimeout(()=>open((parseInt(m[1],10)||1)-1),0);              // deep link ?tour=N — after the intro camera is set
+  const api={open:i=>open(i===undefined?cur:i),close,next,back,tick,state:()=>({open:isOpen,step:cur,steps:N,title:S[cur].title,titles:S.map(x=>x.title)})};
+  window.PILOT_TOUR=api;return api;})();
 /* fix: never frustum-cull (prevents model vanishing at some camera angles) */
 scene.traverse(o=>{o.frustumCulled=false;});
 
@@ -1032,7 +1290,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
   scene.traverse(o=>{if(o.userData&&o.userData.wave)o.material.opacity=0.74+0.06*Math.sin(performance.now()*0.0015);});
   uiTick+=dt;if(uiTick>0.12){uiTick=0;refreshUI();}
   {const b=performance.now()*0.004;const L=plcUnit.userData.leds;L[0].emissiveIntensity=0.45+0.55*Math.abs(Math.sin(b));L[2].emissiveIntensity=0.4+0.6*(0.5+0.5*Math.sin(b*1.7+1));}
-  applyCam();renderer.render(scene,camera);}
+  PILOT_TOUR.tick();applyCam();renderer.render(scene,camera);}
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}
 addEventListener('resize',resize);
 snap=takeSnap(state.tH);paintValves();setXray(false);applyCam();animate();
